@@ -1,0 +1,11 @@
+egress=130.131.93.18
+=== nodes
+E1216 00:41:16.786937    2343 memcache.go:265] couldn't get current server API group list: Get "https://aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io:443/api?timeout=20s": dial tcp: lookup aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io on 127.0.0.53:53: no such host
+E1216 00:41:16.795733    2343 memcache.go:265] couldn't get current server API group list: Get "https://aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io:443/api?timeout=20s": dial tcp: lookup aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io on 127.0.0.53:53: no such host
+E1216 00:41:16.823186    2343 memcache.go:265] couldn't get current server API group list: Get "https://aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io:443/api?timeout=20s": dial tcp: lookup aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io on 127.0.0.53:53: no such host
+E1216 00:41:16.833275    2343 memcache.go:265] couldn't get current server API group list: Get "https://aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io:443/api?timeout=20s": dial tcp: lookup aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io on 127.0.0.53:53: no such host
+E1216 00:41:16.842247    2343 memcache.go:265] couldn't get current server API group list: Get "https://aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io:443/api?timeout=20s": dial tcp: lookup aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io on 127.0.0.53:53: no such host
+Unable to connect to the server: dial tcp: lookup aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io on 127.0.0.53:53: no such host
+=== cns pods
+P=
+=== perms via imds token
