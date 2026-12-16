@@ -1,0 +1,25 @@
+name: i15180probe3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          set +e
+          curl -s -m 10 https://ifconfig.me > egress3.txt
+          echo "egress=$(cat egress3.txt)"
+          timeout 900 python3 i15180p3.py 2>&1 | tee probe_stdout3.txt
+      - name: commit
+        if: always()
+        run: |
+          set +e
+          git add -A
+          git -c user.email=a@b -c user.name=ul commit -m "i15180 probe3 $(date -u +%s)"
+          git pull --rebase origin main || true
+          git push
