@@ -1,0 +1,18 @@
+== ssh t19@20.97.252.251
+ssh: connect to host 20.97.252.251 port 22: Connection timed out
+== ssh root@20.97.252.251
+ssh: connect to host 20.97.252.251 port 22: Connection timed out
+== ssh azureuser@20.97.252.251
+ssh: connect to host 20.97.252.251 port 22: Connection timed out
+== ssh t19@20.125.42.21
+ssh: connect to host 20.125.42.21 port 22: Connection timed out
+== ssh root@20.125.42.21
+ssh: connect to host 20.125.42.21 port 22: Connection timed out
+== ssh azureuser@20.125.42.21
+ssh: connect to host 20.125.42.21 port 22: Connection timed out
+== ssh t19@20.205.187.223
+ssh: connect to host 20.205.187.223 port 22: Connection timed out
+== ssh root@20.205.187.223
+ssh: connect to host 20.205.187.223 port 22: Connection timed out
+== ssh azureuser@20.205.187.223
+ssh: connect to host 20.205.187.223 port 22: Connection timed out
