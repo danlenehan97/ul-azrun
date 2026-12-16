@@ -1,0 +1,24 @@
+CONN {"kind": "c2", "ip": "20.125.42.21", "port": 443, "conn": true, "berr": "TimeoutError", "cms": 2069, "tls": {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}, "http_plain": {"len": 7, "status": "\u0015\u0003\u0003\u0000\u0002\u00022", "head": "\u0015\u0003\u0003\u0000\u0002\u00022", "body": ""}}
+TLSV 20.97.252.251 None {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.97.252.251 e2etestsworker.localhost {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.97.252.251 t1946107x54 {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.97.252.251 t1950791eus22 {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.97.252.251 t1946107x76 {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.97.252.251 localhost {"ok": false, "err": "TimeoutError:timed out"}
+/home/runner/work/ul-azrun/ul-azrun/i15180p2.py:21: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
+  if tls_min: ctx.minimum_version = tls_min
+/home/runner/work/ul-azrun/ul-azrun/i15180p2.py:22: DeprecationWarning: ssl.TLSVersion.TLSv1_1 is deprecated
+  if tls_max: ctx.maximum_version = tls_max
+TLSV 20.125.42.21 None {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+TLSV 20.125.42.21 e2etestsworker.localhost {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+TLSV 20.125.42.21 t1946107x54 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+TLSV 20.125.42.21 t1950791eus22 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+TLSV 20.125.42.21 t1946107x76 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+TLSV 20.125.42.21 localhost {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+TLSV 20.205.187.223 None {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.205.187.223 e2etestsworker.localhost {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.205.187.223 t1946107x54 {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.205.187.223 t1950791eus22 {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.205.187.223 t1946107x76 {"ok": false, "err": "TimeoutError:timed out"}
+TLSV 20.205.187.223 localhost {"ok": false, "err": "TimeoutError:timed out"}
+DONE

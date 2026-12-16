@@ -1,0 +1,133 @@
+{"kind": "vantage", "ts": "2026-12-16T05:26:14Z"}
+{"kind": "c2", "ip": "20.97.252.251", "port": 22, "conn": false, "cerr": "TimeoutError", "cms": 4007}
+{"kind": "c2", "ip": "20.97.252.251", "port": 25, "conn": false, "cerr": "TimeoutError", "cms": 4007}
+{"kind": "c2", "ip": "20.97.252.251", "port": 80, "conn": false, "cerr": "TimeoutError", "cms": 4008}
+{"kind": "c2", "ip": "20.97.252.251", "port": 111, "conn": false, "cerr": "TimeoutError", "cms": 4006}
+{"kind": "c2", "ip": "20.97.252.251", "port": 135, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 139, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 445, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 443, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 2222, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 3389, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.97.252.251", "port": 5985, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.97.252.251", "port": 5986, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.97.252.251", "port": 8000, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.97.252.251", "port": 8080, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 8088, "conn": false, "cerr": "TimeoutError", "cms": 4002}
+{"kind": "c2", "ip": "20.97.252.251", "port": 8443, "conn": false, "cerr": "TimeoutError", "cms": 4001}
+{"kind": "c2", "ip": "20.97.252.251", "port": 8888, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.97.252.251", "port": 9000, "conn": false, "cerr": "TimeoutError", "cms": 4002}
+{"kind": "c2", "ip": "20.97.252.251", "port": 9090, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 9400, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 9100, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.97.252.251", "port": 10250, "conn": false, "cerr": "TimeoutError", "cms": 4001}
+{"kind": "c2", "ip": "20.97.252.251", "port": 2375, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 2376, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 8265, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 7048, "conn": false, "cerr": "TimeoutError", "cms": 4006}
+{"kind": "c2", "ip": "20.97.252.251", "port": 18086, "conn": false, "cerr": "TimeoutError", "cms": 4006}
+{"kind": "c2", "ip": "20.97.252.251", "port": 42333, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 5000, "conn": false, "cerr": "TimeoutError", "cms": 4006}
+{"kind": "c2", "ip": "20.97.252.251", "port": 5432, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.97.252.251", "port": 6379, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 9200, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.97.252.251", "port": 27017, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 22, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 25, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 80, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 111, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.125.42.21", "port": 135, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 139, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 445, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 443, "conn": true, "berr": "TimeoutError", "cms": 2069, "tls": {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}, "http_plain": {"len": 7, "status": "\u0015\u0003\u0003\u0000\u0002\u00022", "head": "\u0015\u0003\u0003\u0000\u0002\u00022", "body": ""}}
+{"kind": "c2", "ip": "20.125.42.21", "port": 2222, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.125.42.21", "port": 3389, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 5985, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 5986, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 8000, "conn": false, "cerr": "TimeoutError", "cms": 4002}
+{"kind": "c2", "ip": "20.125.42.21", "port": 8080, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 8088, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 8443, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 8888, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 9000, "conn": false, "cerr": "TimeoutError", "cms": 4006}
+{"kind": "c2", "ip": "20.125.42.21", "port": 9090, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 9400, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 9100, "conn": false, "cerr": "TimeoutError", "cms": 4006}
+{"kind": "c2", "ip": "20.125.42.21", "port": 10250, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 2375, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 2376, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 8265, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 7048, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 18086, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 42333, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 5000, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 5432, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.125.42.21", "port": 6379, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.125.42.21", "port": 9200, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.125.42.21", "port": 27017, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 22, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.205.187.223", "port": 25, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 80, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.205.187.223", "port": 111, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.205.187.223", "port": 135, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 139, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 445, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 443, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.205.187.223", "port": 2222, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.205.187.223", "port": 3389, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 5985, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.205.187.223", "port": 5986, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 8000, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.205.187.223", "port": 8080, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 8088, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 8443, "conn": false, "cerr": "TimeoutError", "cms": 4005}
+{"kind": "c2", "ip": "20.205.187.223", "port": 8888, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 9000, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 9090, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 9400, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 9100, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 10250, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 2375, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.205.187.223", "port": 2376, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 8265, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 7048, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.205.187.223", "port": 18086, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 42333, "conn": false, "cerr": "TimeoutError", "cms": 4003}
+{"kind": "c2", "ip": "20.205.187.223", "port": 5000, "conn": false, "cerr": "TimeoutError", "cms": 4002}
+{"kind": "c2", "ip": "20.205.187.223", "port": 5432, "conn": false, "cerr": "TimeoutError", "cms": 4002}
+{"kind": "c2", "ip": "20.205.187.223", "port": 6379, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 9200, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "c2", "ip": "20.205.187.223", "port": 27017, "conn": false, "cerr": "TimeoutError", "cms": 4004}
+{"kind": "tlsvariant", "ip": "20.97.252.251", "port": 443, "sni": null, "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.97.252.251", "port": 443, "sni": "e2etestsworker.localhost", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.97.252.251", "port": 443, "sni": "t1946107x54", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.97.252.251", "port": 443, "sni": "t1950791eus22", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.97.252.251", "port": 443, "sni": "t1946107x76", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.97.252.251", "port": 443, "sni": "localhost", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsver", "ip": "20.97.252.251", "port": 443, "ver": "tls12", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsver", "ip": "20.97.252.251", "port": 443, "ver": "tls13", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsver", "ip": "20.97.252.251", "port": 443, "ver": "tls10", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.125.42.21", "port": 443, "sni": null, "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsvariant", "ip": "20.125.42.21", "port": 443, "sni": "e2etestsworker.localhost", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsvariant", "ip": "20.125.42.21", "port": 443, "sni": "t1946107x54", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsvariant", "ip": "20.125.42.21", "port": 443, "sni": "t1950791eus22", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsvariant", "ip": "20.125.42.21", "port": 443, "sni": "t1946107x76", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsvariant", "ip": "20.125.42.21", "port": 443, "sni": "localhost", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsver", "ip": "20.125.42.21", "port": 443, "ver": "tls12", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsver", "ip": "20.125.42.21", "port": 443, "ver": "tls13", "ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}
+{"kind": "tlsver", "ip": "20.125.42.21", "port": 443, "ver": "tls10", "ok": false, "err": "SSLError:[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081)"}
+{"kind": "tlsvariant", "ip": "20.205.187.223", "port": 443, "sni": null, "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.205.187.223", "port": 443, "sni": "e2etestsworker.localhost", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.205.187.223", "port": 443, "sni": "t1946107x54", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.205.187.223", "port": 443, "sni": "t1950791eus22", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.205.187.223", "port": 443, "sni": "t1946107x76", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsvariant", "ip": "20.205.187.223", "port": 443, "sni": "localhost", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsver", "ip": "20.205.187.223", "port": 443, "ver": "tls12", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsver", "ip": "20.205.187.223", "port": 443, "ver": "tls13", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "tlsver", "ip": "20.205.187.223", "port": 443, "ver": "tls10", "ok": false, "err": "TimeoutError:timed out"}
+{"kind": "repeat", "ip": "20.125.42.21", "port": 443, "i": 0, "res": {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}}
+{"kind": "repeat", "ip": "20.125.42.21", "port": 443, "i": 1, "res": {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}}
+{"kind": "repeat", "ip": "20.125.42.21", "port": 443, "i": 2, "res": {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"}}
+{"kind": "openssl", "ip": "20.125.42.21", "sni": "e2etestsworker.localhost", "rc": 1, "out": "CONNECTED(00000003)\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: <NULL>\n---\nSSL handshake has read 0 bytes and written 1573 bytes\nVerification: OK\n---\nNew, (NONE), Cipher is (NONE)\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\n\n--STDERR--\nConnecting to 20.125.42.21\n40F783F7C0750000:error:0A000126:SSL routines::unexpected eof while reading:../ssl/record/rec_layer_s3.c:698:\n"}
+{"kind": "openssl", "ip": "20.125.42.21", "sni": "20.125.42.21", "rc": 1, "out": "CONNECTED(00000003)\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: <NULL>\n---\nSSL handshake has read 0 bytes and written 1561 bytes\nVerification: OK\n---\nNew, (NONE), Cipher is (NONE)\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\n\n--STDERR--\nConnecting to 20.125.42.21\n4087221001710000:error:0A000126:SSL routines::unexpected eof while reading:../ssl/record/rec_layer_s3.c:698:\n"}
+{"kind": "repo_state", "raw_hosts_http": "404"}
