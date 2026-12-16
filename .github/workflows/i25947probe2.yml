@@ -1,0 +1,42 @@
+name: i25947probe2
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: ip-curl
+        run: |
+          set +e
+          cat > /tmp/map.txt <<'EOF'
+aks-g42us--rg-g42us-tfdemo--1f9934-i9k6r4pu.hcp.eastus.azmk8s.io 172.214.19.158
+aks-g42us--rg-g42us-tfdemo--1f9934-2dk1rkh1.hcp.eastus.azmk8s.io 20.72.152.145
+aks-g42us--rg-g42us-tfdemo--1f9934-lnwk1jer.hcp.eastus.azmk8s.io 20.246.238.151
+aks-g42us--rg-g42us-tfdemo--1f9934-o21atf6z.hcp.swedencentral.azmk8s.io 4.166.140.60
+aks-g42us--rg-g42us-tfdemo--1f9934-q2odswps.hcp.eastus.azmk8s.io 48.206.123.170
+fairweather-dev-dns-pggwtjd9.hcp.uaenorth.azmk8s.io 20.233.145.17
+EOF
+          while read -r h ip; do
+            code=$(curl -sk --max-time 20 --resolve "$h:443:$ip" -o /tmp/b -w '%{http_code}' "https://$h/version")
+            echo "REQ $h $ip code=$code body=$(head -c 200 /tmp/b | tr '\n' ' ')"
+          done < /tmp/map.txt
+          echo "EGRESS=$(curl -s -m 10 https://ifconfig.me)"
+      - name: kubectl
+        run: |
+          set +e
+          curl -sLO "https://dl.k8s.io/release/v1.31.0/bin/linux/amd64/kubectl" && chmod +x kubectl && sudo mv kubectl /usr/local/bin/kubectl
+          cat > /tmp/ctxmap.txt <<'EOF'
+aks-g42us-tfdemo-dev aks-g42us--rg-g42us-tfdemo--1f9934-i9k6r4pu.hcp.eastus.azmk8s.io 172.214.19.158
+aks-g42us-tfdemo-g42americas aks-g42us--rg-g42us-tfdemo--1f9934-2dk1rkh1.hcp.eastus.azmk8s.io 20.72.152.145
+aks-g42us-tfdemo-staging-datapath-eastus aks-g42us--rg-g42us-tfdemo--1f9934-lnwk1jer.hcp.eastus.azmk8s.io 20.246.238.151
+aks-g42us-tfdemo-staging-datapath-swedencentral aks-g42us--rg-g42us-tfdemo--1f9934-o21atf6z.hcp.swedencentral.azmk8s.io 4.166.140.60
+aks-g42us-tfdemo-staging-portal aks-g42us--rg-g42us-tfdemo--1f9934-q2odswps.hcp.eastus.azmk8s.io 48.206.123.170
+fairweather-dev fairweather-dev-dns-pggwtjd9.hcp.uaenorth.azmk8s.io 20.233.145.17
+EOF
+          while read -r ctx host ip; do
+            echo "=== CTX $ctx host=$host ip=$ip"
+            timeout 35 kubectl --kubeconfig ul/kc/all-datapath.yaml --context "$ctx" --server "https://$ip:443" --tls-server-name "$host" --request-timeout=25s get nodes -o wide 2>&1 | head -12
+          done < /tmp/ctxmap.txt
