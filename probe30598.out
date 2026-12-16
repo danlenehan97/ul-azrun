@@ -1,0 +1,67 @@
+egress=135.119.101.114
+ts=2026-12-16T00:30:53Z
+host=runnervm5g69j
+DNS aks-g42us--rg-g42us-tfdemo--1f9934-l7nyrnjy.hcp.eastus.azmk8s.io DNSErr:gaierror:[Errno -2] Name or service not known
+DNS fairweather-dev-dns-pggwtjd9.hcp.uaenorth.azmk8s.io ('fairweather-dev-dns-pggwtjd9.hcp.uaenorth.azmk8s.io', [], ['20.233.145.17'])
+DNS prl.kryptex.network ('prl.kryptex.network', [], ['57.129.97.254', '23.88.2.85', '5.9.61.241'])
+DNS pool.pearlhash.xyz ('ac8cf8e357bffa77c.awsglobalaccelerator.com', ['pool.pearlhash.xyz'], ['35.71.142.47', '166.117.41.217'])
+DNS pearl.luckypool.io ('pearl.luckypool.io', [], ['104.21.22.69', '172.67.203.83'])
+DNS apim-g42us-infaas-perf.azure-api.net DNSErr:gaierror:[Errno -2] Name or service not known
+TCP {"host": "20.74.153.2", "port": 22, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.201", "port": 22, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.2", "port": 80, "ok": true, "dt": 0.19, "peer": ["20.74.153.2", 80], "banner": "HTTP/1.1 200 OK\r\nDate: Wed, 16 Dec 2026 00:30:53 GMT\r\nServer: Apache\r\nContent-Security-Policy: frame-ancestors 'self'\r\nX-Frame-Options: SAMEORIGIN\r\nExpires: -1\r\nCache-Control: no-cache\r\nPragma: no-cac"}
+TCP {"host": "20.74.153.201", "port": 80, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.2", "port": 443, "ok": true, "dt": 0.18, "peer": ["20.74.153.2", 443], "tls": "TLSv1.2", "cert_subject": "None", "cert_nb": "None", "cert_na": "None"}
+TCP {"host": "20.74.153.201", "port": 443, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.2", "port": 3389, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.201", "port": 3389, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.2", "port": 8080, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.201", "port": 8080, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.2", "port": 8443, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.201", "port": 8443, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.2", "port": 8000, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.201", "port": 8000, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.2", "port": 8888, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.201", "port": 8888, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.2", "port": 9400, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.201", "port": 9400, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "20.74.153.2", "port": 11434, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.201", "port": 11434, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.2", "port": 10250, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.201", "port": 10250, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.2", "port": 6443, "err": "TimeoutError", "dt": 5.01}
+TCP {"host": "20.74.153.201", "port": 6443, "err": "TimeoutError", "dt": 5.0}
+TCP {"host": "prl.kryptex.network", "port": 7048, "ok": true, "dt": 0.18, "peer": ["23.88.2.85", 7048], "banner_err": "TimeoutError"}
+TCP {"host": "prl.kryptex.network", "port": 8048, "ok": true, "dt": 0.18, "peer": ["23.88.2.85", 8048], "tls": "TLSv1.3", "cert_subject": "None", "cert_nb": "None", "cert_na": "None"}
+TCP {"host": "pool.pearlhash.xyz", "port": 9000, "ok": true, "dt": 0.03, "peer": ["166.117.41.217", 9000], "banner": ""}
+TCP {"host": "pool.pearlhash.xyz", "port": 9443, "ok": true, "dt": 0.03, "peer": ["35.71.142.47", 9443], "tls": "TLSv1.3", "cert_subject": "None", "cert_nb": "None", "cert_na": "None"}
+TCP {"host": "pearl.luckypool.io", "port": 3360, "err": "OSError", "dt": 10.07}
+TCP {"host": "pearl.luckypool.io", "port": 443, "ok": true, "dt": 0.06, "peer": ["172.67.203.83", 443], "tls": "TLSv1.3", "cert_subject": "None", "cert_nb": "None", "cert_na": "None"}
+APIM /ulrw/ulprobe nokey 6 000 0  0.007322 ::  :: b''
+APIM /ulrw/ulprobe spendtoken 6 000 0  0.015331 ::  :: b''
+APIM /ulrw/ulprobe tgowner 6 000 0  0.003205 ::  :: b''
+APIM /ulrw nokey 6 000 0  0.003191 ::  :: b''
+APIM /ulrw spendtoken 6 000 0  0.003196 ::  :: b''
+APIM /ulrw tgowner 6 000 0  0.003200 ::  :: b''
+APIM /ulrw/ nokey 6 000 0  0.003184 ::  :: b''
+APIM /ulrw/ spendtoken 6 000 0  0.003198 ::  :: b''
+APIM /ulrw/ tgowner 6 000 0  0.007272 ::  :: b''
+APIM / nokey 6 000 0  0.003202 ::  :: b''
+APIM / spendtoken 6 000 0  0.007267 ::  :: b''
+APIM / tgowner 6 000 0  0.003242 ::  :: b''
+APIM /status-0123456789abcdef nokey 6 000 0  0.003221 ::  :: b''
+APIM /status-0123456789abcdef spendtoken 6 000 0  0.003198 ::  :: b''
+APIM /status-0123456789abcdef tgowner 6 000 0  0.007267 ::  :: b''
+HTTP http://20.74.153.2/ 0 200 9885 text/html; charset=UTF-8 0.379469 b'<script language="javacript" type="text/javascript">var result = new Boolean;var userID ="";</script>\n<!DOCTYPE HTML>\n<html>\n<head>\n\t<meta http-equiv="Content-T' 
+HTTP http://20.74.153.201/ 28 000 0  10.002750 b'<script language="javacript" type="text/javascript">var result = new Boolean;var userID ="";</script>\n<!DOCTYPE HTML>\n<html>\n<head>\n\t<meta http-equiv="Content-T' 
+HTTP https://20.74.153.2/ 0 200 9888 text/html; charset=UTF-8 0.754317 b'<script language="javacript" type="text/javascript">var result = new Boolean;var userID ="";</script>\n<!DOCTYPE HTML>\n<html>\n<head>\n\t<meta http-equiv="Content-T' 
+HTTP https://20.74.153.201/ 28 000 0  10.002459 b'<script language="javacript" type="text/javascript">var result = new Boolean;var userID ="";</script>\n<!DOCTYPE HTML>\n<html>\n<head>\n\t<meta http-equiv="Content-T' 
+=== done ===
+=== AZ ===
+/usr/bin/az
+ERROR: Please run 'az login' to setup account.
+=== POST ===
+post 000 0
+head: cannot open 'post.txt' for reading: No such file or directory
+
+=== DONE 2026-12-16T00:31:54Z ===
