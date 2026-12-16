@@ -1,0 +1,10 @@
+egress=3.42.157.121
+imds_meta=
+imds_tok=
+token 200 {"token_type":"Bearer","expires_in":3599,"ext_expires_in":3599,"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6InhIOURKSDNOMDg2QWdzOEpMNklRemVRaDFwOCIsImtpZCI6InhIOURKSDNOMDg2QWdzOEpMNklRemVRaDFwOCJ9.eyJhdWQiOiJodHRwczovL21hbmFnZW1lbnQuYXp1cmUuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5u
+/subscriptions?api-version=2022-12-01 200 {"value":[],"count":{"type":"Total","value":0}}
+/tenants?api-version=2022-12-01 200 {"value":[{"id":"/tenants/a08ca1e1-56c6-4bb0-b474-5731aa41f98d","tenantId":"a08ca1e1-56c6-4bb0-b474-5731aa41f98d","tenantCategory":"Home"}]}
+/providers/Microsoft.Management/managementGroups?api-version=2020-05-01 403 {"error":{"code":"AuthorizationFailed","message":"The client '8d7647fe-17af-4f2a-8a6c-d0238af0f580' with object id '090aa827-c1e2-48c4-a5b3-ec85c8b0b34d' does not have authorization to perform action 'Microsoft.Management/managementGroups/read' over scope '/providers/Microsoft.Management' or the scope is invalid. If access was recently granted, please refresh your credentials."}}
+graph_token 200
+G er=appId eq '8d7647fe-17af-4f2a-8a6c-d0238af0f580' 200 {"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#servicePrincipals","value":[{"id":"090aa827-c1e2-48c4-a5b3-ec85c8b0b34d","deletedDateTime":null,"accountEnabled":true,"alternativeNames":[
+G https://graph.microsoft.com/v1.0/sites?search=* 403 {"error":{"code":"accessDenied","message":"Access denied","innerError":{"date":"2026-12-16T23:44:21","request-id":"62c6ac0e-6cff-4c3b-a27f-1cc27a707d1e","client-request-id":"62c6ac0e-6cff-4c3b-a27f-1c
