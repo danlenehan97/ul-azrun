@@ -1,0 +1,119 @@
+OPEN 20.125.42.21 443
+FULLSCAN done 20.125.42.21 [443] 98
+HIT 20.125.42.13 443
+HIT 20.125.42.12 443
+HIT 20.125.42.14 443
+HIT 20.125.42.21 443
+HIT 20.125.42.32 443
+HIT 20.125.42.41 443
+HIT 20.125.42.48 3389
+HIT 20.125.42.50 443
+HIT 20.125.42.70 22
+HIT 20.125.42.70 443
+HIT 20.125.42.70 80
+HIT 20.125.42.79 443
+HIT 20.125.42.98 22
+HIT 20.125.42.98 443
+HIT 20.125.42.102 22
+HIT 20.125.42.102 80
+HIT 20.125.42.102 443
+HIT 20.125.42.104 443
+HIT 20.125.42.104 22
+HIT 20.125.42.107 22
+HIT 20.125.42.107 443
+HIT 20.125.42.117 443
+HIT 20.125.42.119 443
+HIT 20.125.42.152 443
+HIT 20.125.42.159 443
+HIT 20.125.42.192 443
+HIT 20.125.42.192 80
+HIT 20.125.42.219 443
+HIT 20.125.42.219 80
+HIT 20.125.42.223 80
+HIT 20.125.42.223 443
+HIT 20.125.42.225 443
+HIT 20.125.42.225 80
+SWEEP24 done 20.125.42.0/24 33
+HIT 20.97.252.19 443
+HIT 20.97.252.26 443
+HIT 20.97.252.34 80
+HIT 20.97.252.34 443
+HIT 20.97.252.46 80
+HIT 20.97.252.46 443
+HIT 20.97.252.53 22
+HIT 20.97.252.71 443
+HIT 20.97.252.71 80
+HIT 20.97.252.85 443
+HIT 20.97.252.110 443
+HIT 20.97.252.122 443
+HIT 20.97.252.128 443
+HIT 20.97.252.128 80
+HIT 20.97.252.137 443
+HIT 20.97.252.149 80
+HIT 20.97.252.149 443
+HIT 20.97.252.208 443
+HIT 20.97.252.209 443
+HIT 20.97.252.241 443
+HIT 20.97.252.241 80
+HIT 20.97.252.242 80
+HIT 20.97.252.242 443
+HIT 20.97.252.250 443
+SWEEP24 done 20.97.252.0/24 24
+HIT 20.205.187.6 443
+HIT 20.205.187.28 443
+HIT 20.205.187.53 443
+HIT 20.205.187.64 80
+HIT 20.205.187.75 22
+HIT 20.205.187.76 80
+HIT 20.205.187.76 443
+HIT 20.205.187.85 22
+HIT 20.205.187.98 443
+HIT 20.205.187.95 443
+HIT 20.205.187.109 443
+HIT 20.205.187.112 22
+HIT 20.205.187.112 443
+HIT 20.205.187.112 80
+HIT 20.205.187.121 80
+HIT 20.205.187.121 443
+HIT 20.205.187.119 443
+HIT 20.205.187.133 443
+HIT 20.205.187.135 443
+HIT 20.205.187.164 443
+HIT 20.205.187.167 22
+HIT 20.205.187.167 80
+HIT 20.205.187.167 443
+HIT 20.205.187.171 443
+HIT 20.205.187.184 443
+HIT 20.205.187.185 443
+HIT 20.205.187.195 443
+HIT 20.205.187.207 80
+HIT 20.205.187.207 443
+HIT 20.205.187.232 443
+HIT 20.205.187.232 80
+HIT 20.205.187.240 443
+HIT 20.205.187.240 80
+HIT 20.205.187.243 80
+HIT 20.205.187.243 443
+HIT 20.205.187.249 443
+HIT 20.205.187.252 22
+HIT 20.205.187.252 80
+HIT 20.205.187.252 111
+SWEEP24 done 20.205.187.0/24 39
+VAR3 no_sni {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "no_sni"}
+VAR3 sni_ip {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "sni_ip"}
+VAR3 no_sni_alpn_h2 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "no_sni_alpn_h2"}
+VAR3 no_sni_alpn_http11 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "no_sni_alpn_http11"}
+VAR3 sni_worker_alpn_http11 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "sni_worker_alpn_http11"}
+VAR3 tls12_single_cipher {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "tls12_single_cipher"}
+VAR3 tls12_aes256 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "tls12_aes256"}
+VAR3 tls12_rsa_aes128 {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "tls12_rsa_aes128"}
+VAR3 tls13_only {"ok": false, "err": "SSLEOFError:[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)", "kind": "tlsvar3", "name": "tls13_only"}
+OSL3 tls1_2_single CONNECTED(00000003) --- no peer certificate available --- No client certificate CA names sent --- SSL handshake has read 0 bytes and written 146 bytes Verification: OK --- New, (NONE), Cipher is (NONE) Protocol: TLSv1.2 Secure Renegotiation IS NOT supported Compression: NONE Expansion: NONE No ALPN 
+OSL3 tls1_0 CONNECTED(00000003) --- no peer certificate available --- No client certificate CA names sent --- SSL handshake has read 7 bytes and written 104 bytes Verification: OK --- New, (NONE), Cipher is (NONE) Protocol: TLSv1 Secure Renegotiation IS NOT supported Compression: NONE Expansion: NONE No ALPN ne
+OSL3 tls1_1 CONNECTED(00000003) --- no peer certificate available --- No client certificate CA names sent --- SSL handshake has read 7 bytes and written 107 bytes Verification: OK --- New, (NONE), Cipher is (NONE) Protocol: TLSv1.1 Secure Renegotiation IS NOT supported Compression: NONE Expansion: NONE No ALPN 
+OSL3 no_sni CONNECTED(00000003) --- no peer certificate available --- No client certificate CA names sent Negotiated TLS1.3 group: <NULL> --- SSL handshake has read 0 bytes and written 1540 bytes Verification: OK --- New, (NONE), Cipher is (NONE) Protocol: TLSv1.3 This TLS version forbids renegotiation. Compres
+OSL3 sni_worker CONNECTED(00000003) --- no peer certificate available --- No client certificate CA names sent Negotiated TLS1.3 group: <NULL> --- SSL handshake has read 0 bytes and written 1573 bytes Verification: OK --- New, (NONE), Cipher is (NONE) Protocol: TLSv1.3 This TLS version forbids renegotiation. Compres
+FLAP 0 {'20.97.252.251:443': False, '20.205.187.223:3389': False, '20.205.187.223:443': False, '20.125.42.21:443': True}
+FLAP 1 {'20.97.252.251:443': False, '20.205.187.223:3389': False, '20.205.187.223:443': False, '20.125.42.21:443': True}
+FLAP 2 {'20.97.252.251:443': False, '20.205.187.223:3389': False, '20.205.187.223:443': False, '20.125.42.21:443': True}
+DONE3
